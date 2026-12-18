@@ -209,9 +209,10 @@ Always reply with valid JSON only, no Markdown fences, exactly in the shape aske
   /* ---------- public: sitemap, robots, Google verification file ---------- */
   async function publicFile(pathname, origin, events) {
     if (pathname === '/robots.txt') {
-      // only the live domain is indexed; staging and preview addresses ask search engines to stay away
+      // only the live domain is indexed; staging and preview addresses ask search engines to stay away.
+      // /api/img/ (event covers, photos, share images) and /api/events (the home page's events list) stay open so Google sees them.
       const body = isLive(origin)
-        ? `User-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /api/\nDisallow: /badge/\nDisallow: /checkin\nDisallow: /send\nDisallow: /thanks\n\nSitemap: ${origin}/sitemap.xml\n`
+        ? `User-agent: *\nAllow: /\nAllow: /api/img/\nAllow: /api/events$\nDisallow: /admin\nDisallow: /api/\nDisallow: /badge/\nDisallow: /checkin\nDisallow: /send\nDisallow: /thanks\n\nSitemap: ${origin}/sitemap.xml\n`
         : 'User-agent: *\nDisallow: /\n';
       return new Response(body, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
     }
