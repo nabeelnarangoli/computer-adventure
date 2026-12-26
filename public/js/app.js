@@ -1,5 +1,5 @@
 /* =====================================================================
-   Aqlyon Digital Skill Academy — learner app
+   Aqlyon Academy (Aqlyon Career Discovery Centre) — learner app
    login → choose computer → choose course → placement check → personal course map → lessons
    ===================================================================== */
 const app=$('#app');
@@ -51,7 +51,7 @@ const medal=(on)=>`<svg class="medal" viewBox="0 0 40 40" aria-hidden="true"><pa
 /* ---------- shell ---------- */
 function topbar(){
  const t=planLessons().length;
- return `<header class="top"><div class="in"><a class="brand" href="#courses" title="All courses"><span class="logo">${SVG.laptop.replace('<svg','<svg width="20" height="20"')}</span><span class="bfull">Aqlyon Digital Skill Academy</span><span class="bshort" aria-hidden="true">Aqlyon</span></a>
+ return `<header class="top"><div class="in"><a class="brand" href="#courses" title="All courses"><span class="logo">${SVG.laptop.replace('<svg','<svg width="20" height="20"')}</span><span class="bfull">Aqlyon Academy</span><span class="bshort" aria-hidden="true">Aqlyon</span></a>
  <span class="savestate" aria-live="polite"></span>
  <a class="aqnav ${isAcHash(location.hash)?'on':''}" href="#courses" title="All courses">${GRID}<span>Courses</span></a>
  ${t?`<span class="stars">${SVG.star} ${doneCount()} / ${t}</span>`:''}
@@ -79,7 +79,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-prog]');if
 
 /* ---------- login ---------- */
 function loginView(msg=''){
- app.innerHTML=`<main class="auth"><div class="authpair">${mascot('wave',{say:'Welcome! Log in to start learning.'})}<div class="authcard"><span class="logo big">${SVG.laptop.replace('<svg','<svg width="34" height="34"')}</span><h1>Aqlyon Digital Skill Academy</h1><p class="lead">Computer skills and AI, from your first click to professional AI creation.</p>
+ app.innerHTML=`<main class="auth"><div class="authpair">${mascot('wave',{say:'Welcome! Log in to start learning.'})}<div class="authcard"><span class="logo big">${SVG.laptop.replace('<svg','<svg width="34" height="34"')}</span><h1>Aqlyon Academy</h1><p class="lead">Computer skills and AI, from your first click to professional AI creation.</p>
  <form class="authform" autocomplete="on"><div class="field"><label for="li-u">Username</label><input id="li-u" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></div>
  <div class="field"><label for="li-p">PIN or password</label><input id="li-p" name="pin" type="password" autocomplete="current-password" required></div>
  <p class="formerr" role="alert">${esc(msg)}</p><button class="btn" type="submit">Log in ${SVG.next}</button></form>
@@ -118,7 +118,7 @@ function registerView(){
   catch(err){$('.formerr').textContent=err.message;b.disabled=false}};
 }
 function registeredView(b){
- const txt=`Aqlyon Digital Skill Academy\nSign in at: ${location.origin}/academy\nUsername: ${b.username}\nPIN: ${b.pin}`;
+ const txt=`Aqlyon Academy\nSign in at: ${location.origin}/academy\nUsername: ${b.username}\nPIN: ${b.pin}`;
  app.innerHTML=`<main class="auth"><div class="authpair">${mascot('celebrate',{say:`You're all set, ${esc(b.name.split(' ')[0])}! Save your sign-in details first.`})}<div class="authcard wide"><span class="logo big">${SVG.check||SVG.star}</span><h1>${esc(b.name.split(' ')[0])}, you're all set!</h1><p class="lead">Save these sign-in details. Your PIN is only shown now. Copy them, write them down or take a photo.</p>
  <pre class="creds">${esc(txt)}</pre><div class="row2"><button type="button" class="btn ghost cp">Copy details</button><button type="button" class="btn go">Start learning ${SVG.next}</button></div></div></div></main>`;
  $('.cp').onclick=async()=>{const c=$('.cp');try{await navigator.clipboard.writeText(txt);c.textContent='Copied ✓'}catch(e){c.textContent='Select the text to copy'}};

@@ -13,7 +13,10 @@ export const DEFAULT_KEYWORDS = ['education consultation', 'career help', 'educa
 const b64u = (x) => Buffer.from(typeof x === 'string' ? x : JSON.stringify(x)).toString('base64url');
 const day = (d) => new Date(d).toISOString().slice(0, 10);
 const xml = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
-const isLive = (origin) => { try { return new URL(origin).hostname.replace(/^www\./, '') === LIVE_HOST; } catch { return false; } };
+const hostOf = (origin) => { try { return new URL(origin).hostname.replace(/^www\./, ''); } catch { return ''; } };
+const isLive = (origin) => hostOf(origin) === LIVE_HOST;
+// Guide and course pages (static files in /public), listed in the sitemap after the home page.
+const STATIC_PAGES = ['/career-counselling-kozhikode', '/career-guidance-uae', '/stream-selection-after-10th', '/courses/ai', '/courses/ai-digital-marketing', '/courses/computer-skills'];
 
 export const BUSINESS = 'Aqlyon Career Discovery Centre (aqlyonacademy.com): education consultation, career help, education support and career support for students aged 11 to 19 and their parents. '
   + 'Scientific career assessment (interest, aptitude, personality, learning profile, academics), one-to-one career counselling, stream and subject choice, degree and university mapping for India, the UAE and abroad, '
@@ -208,6 +211,13 @@ Always reply with valid JSON only, no Markdown fences, exactly in the shape aske
 
   /* ---------- public: sitemap, robots, Google verification file ---------- */
   async function publicFile(pathname, origin, events) {
+    const evHost = String(env()?.EVENTS_HOST || '').trim().toLowerCase().replace(/^www\./, '');
+    const onEvents = !!evHost && hostOf(origin) === evHost;
+    if (pathname === '/robots.txt' && onEvents) {
+      // the events address only shows event pages (and the files they load); everything else lives on aqlyonacademy.com
+      const body = `User-agent: *\nAllow: /events/\nAllow: /api/img/\nAllow: /site/\nAllow: /img/\nAllow: /js/\nAllow: /fonts/\nDisallow: /\n\nSitemap: ${origin}/sitemap.xml\n`;
+      return new Response(body, { status: 200, headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+    }
     if (pathname === '/robots.txt') {
       // only the live domain is indexed; staging and preview addresses ask search engines to stay away.
       // /api/img/ (event covers, photos, share images) and /api/events (the home page's events list) stay open so Google sees them.
@@ -218,8 +228,12 @@ Always reply with valid JSON only, no Markdown fences, exactly in the shape aske
     }
     if (pathname === '/sitemap.xml') {
       const evs = (await events()).filter((e) => e.published && e.slug);
-      const urls = [{ loc: origin + '/', pr: '1.0', cf: 'weekly' }, { loc: origin + '/academy', pr: '0.7', cf: 'monthly' }]
-        .concat(evs.map((e) => ({ loc: `${origin}/events/${e.slug}`, pr: '0.6', cf: 'weekly', mod: e.updatedAt || e.createdAt })));
+      const evUrls = evs.map((e) => ({ loc: `${origin}/events/${e.slug}`, pr: '0.6', cf: 'weekly', mod: e.updatedAt || e.createdAt }));
+      // events address: only events. Main site: home, academy, guide and course pages, plus events until they move.
+      const urls = onEvents ? evUrls
+        : [{ loc: origin + '/', pr: '1.0', cf: 'weekly' }, { loc: origin + '/academy', pr: '0.7', cf: 'monthly' }]
+          .concat(STATIC_PAGES.map((p) => ({ loc: origin + p, pr: '0.8', cf: 'monthly' })))
+          .concat(evHost ? [] : evUrls);
       const body = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${xml(u.loc)}</loc>${u.mod ? `<lastmod>${xml(String(u.mod).slice(0, 10))}</lastmod>` : ''}<changefreq>${u.cf}</changefreq><priority>${u.pr}</priority></url>`).join('\n')}\n</urlset>\n`;
       return new Response(body, { status: 200, headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=600' } });
     }
@@ -231,5 +245,5 @@ Always reply with valid JSON only, no Markdown fences, exactly in the shape aske
     }
     return null;
   }
-  return { routes, publicFile };
+  return { routes, publicFile, LIVE_HOST };
 }

@@ -6,7 +6,7 @@ import { createHandler } from '../lib/handler.mjs';
 const readEnv = (k) => (globalThis.Netlify?.env?.get?.(k)) ?? process.env[k];
 const handler = createHandler({
   getStore: (name) => getStore({ name, consistency: 'strong' }),
-  env: () => ({ ADMIN_PASSWORD: readEnv('ADMIN_PASSWORD'), SESSION_SECRET: readEnv('SESSION_SECRET'), GSC_SERVICE_ACCOUNT: readEnv('GSC_SERVICE_ACCOUNT'), GSC_SITE_URL: readEnv('GSC_SITE_URL'), ANTHROPIC_API_KEY: readEnv('ANTHROPIC_API_KEY'), ANTHROPIC_MODEL: readEnv('ANTHROPIC_MODEL') }),
+  env: () => ({ ADMIN_PASSWORD: readEnv('ADMIN_PASSWORD'), SESSION_SECRET: readEnv('SESSION_SECRET'), GSC_SERVICE_ACCOUNT: readEnv('GSC_SERVICE_ACCOUNT'), GSC_SITE_URL: readEnv('GSC_SITE_URL'), ANTHROPIC_API_KEY: readEnv('ANTHROPIC_API_KEY'), ANTHROPIC_MODEL: readEnv('ANTHROPIC_MODEL'), EVENTS_HOST: readEnv('EVENTS_HOST') }),
 });
 export default async (req) => handler(req);
 // also the SEO files: /sitemap.xml (lists every published event), /robots.txt and Google's verification file

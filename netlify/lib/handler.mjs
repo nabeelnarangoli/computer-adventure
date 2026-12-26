@@ -1,4 +1,4 @@
-// Shared API logic for Aqlyon Digital Skill Academy.
+// Shared API logic for Aqlyon Academy (Aqlyon Career Discovery Centre).
 // Runs inside a Netlify Function (production) or the local dev server (dev-server.mjs).
 // Storage is any object with get(key,{type:'json'}), setJSON(key,value), delete(key), list().
 import crypto from 'node:crypto';
@@ -96,7 +96,14 @@ export function createHandler({ getStore, env }) {
 
     const url = new URL(req.url);
     const pm = url.pathname.match(/^\/events\/([a-z0-9-]{1,80})\/?$/);
-    if (pm && req.method === 'GET') return EV.page(pm[1], url.origin);
+    if (pm && req.method === 'GET') {
+      // Event pages move to their own address (EVENTS_HOST, e.g. events.aqlyonacademy.com) once that
+      // domain is added in Netlify and the variable is set. Until then nothing changes. Old links on the
+      // main domain then redirect there permanently.
+      const evHost = String(env()?.EVENTS_HOST || '').trim().toLowerCase().replace(/^www\./, '');
+      if (evHost && url.hostname.replace(/^www\./, '') === SEO.LIVE_HOST) return new Response(null, { status: 301, headers: { location: `https://${evHost}/events/${pm[1]}` } });
+      return EV.page(pm[1], url.origin);
+    }
     if (req.method === 'GET' && /^\/(sitemap\.xml|robots\.txt|google[a-z0-9]{6,40}\.html)$/i.test(url.pathname)) { const r = await SEO.publicFile(url.pathname, url.origin, allEvents); if (r) return r; }
     const bm = url.pathname.match(/^\/badge\/([a-f0-9]{20}|preview|batch)\/?$/);
     if (bm && req.method === 'GET') return EV.badge(bm[1], url.origin);

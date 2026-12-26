@@ -1,0 +1,58 @@
+/* Aqlyon Career Discovery Centre — guide and course pages (/career-*, /courses/*).
+   Loaded after site.css and reuses its colours, type and buttons. */
+.hdr .hin{gap:14px}
+.pg-hero{position:relative;padding:44px 0 56px;overflow:hidden}
+.pg-hero::before{content:"";position:absolute;inset:-30% -10% auto 45%;height:140%;background:radial-gradient(closest-side,var(--mint) 0%,transparent 70%);z-index:-1}
+.crumbs{font-size:14.5px;color:var(--slate);margin-bottom:18px}
+.crumbs a{text-decoration:none;font-weight:600}
+.crumbs a:hover{text-decoration:underline}
+.pg-hero h1{font-size:clamp(36px,5vw,62px);font-weight:800;letter-spacing:-.03em;line-height:1.02;max-width:20ch}
+.pg-hero .lede{max-width:60ch}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 0;padding:0;list-style:none}
+.facts li{background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px;font-weight:600;font-size:15px}
+.facts li b{color:var(--green-d)}
+.price{display:inline-block;margin-top:18px;padding:8px 16px;border-radius:12px;background:var(--sun);font-weight:700}
+.blk{padding:64px 0;border-top:1px solid var(--line)}
+.blk.tint{background:var(--mint);border-top:0}
+.blk h2{font-size:clamp(28px,3.6vw,42px);max-width:24ch;margin-bottom:18px}
+.prose{max-width:68ch;color:var(--slate)}
+.prose p{margin:0 0 14px}
+.prose strong{color:var(--ink)}
+.prose a,.note a{color:var(--green-d);font-weight:600}
+.ticks{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:10px;max-width:72ch}
+.ticks li{position:relative;padding-left:30px}
+.ticks li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--green)}
+.steps{counter-reset:s;list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.steps li{counter-increment:s;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px}
+.steps li::before{content:counter(s);display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;font-weight:700;margin-bottom:10px}
+.steps h3{font-size:20px;margin-bottom:6px}
+.steps p{color:var(--slate);font-size:16px}
+.stages{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px;max-width:820px}
+.stages li{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px}
+.stages .n{font:800 18px var(--disp);color:var(--green-d)}
+.stages .t{font-weight:600}
+.stages .t small{display:block;font-weight:500;color:var(--slate);font-size:14.5px}
+.stages .m{color:var(--slate);font-size:14.5px;white-space:nowrap}
+.lvl{margin:26px 0 6px;font:700 20px var(--disp)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.cards article{background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:22px}
+.cards h3{font-size:21px;margin-bottom:8px}
+.cards p{color:var(--slate);font-size:16px}
+.cards .age{font-weight:700;color:var(--green-d);font-size:14px;margin-bottom:6px}
+.ml{max-width:72ch;background:#fff;border-left:4px solid var(--green);border-radius:0 var(--r-md) var(--r-md) 0;padding:22px 24px 10px;font-family:"Noto Sans Malayalam",var(--body);letter-spacing:0;line-height:1.9}
+.ml h2{font-family:"Noto Sans Malayalam",var(--disp);font-size:26px;line-height:1.5;letter-spacing:0;max-width:none}
+.ml p{margin:0 0 14px}
+.related{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.related a{display:block;background:#fff;border:1px solid var(--line);border-radius:var(--r-md);padding:18px;text-decoration:none}
+.related a b{display:block;font:700 19px var(--disp);margin-bottom:4px}
+.related a span{color:var(--slate);font-size:15px}
+.related a:hover{border-color:var(--green)}
+.note{max-width:72ch;margin-top:16px;color:var(--slate);font-size:15.5px}
+.cta-band{background:var(--ink);color:#fff;padding:60px 0}
+.cta-band h2{color:#fff;max-width:22ch}
+.cta-band p{color:#CFE3DA;margin-top:12px;max-width:60ch}
+.cta-band .ctas{margin-top:24px}
+.cta-band .btn.line{border-color:#fff;color:#fff}
+.cta-band .btn.line:hover{background:#fff;color:var(--ink)}
+.faq.blk{background:var(--mint);border-top:0}
+@media (max-width:640px){.hdr .hacad{display:none}.stages li{grid-template-columns:34px 1fr}.stages .m{grid-column:2}}

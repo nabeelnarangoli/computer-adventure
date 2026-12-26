@@ -700,7 +700,12 @@ export function createEvents({ getStore, json }) {
   // Shareable event page with link-preview tags (WhatsApp, Facebook, LinkedIn show the cover and title)
   async function page(slug, origin) {
     const e = await bySlug(slug);
-    if (!e || !e.published) return new Response(`<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Event not found</title><body style="font-family:sans-serif;padding:40px;text-align:center"><h1>Event not found</h1><p><a href="/#events">See upcoming events</a></p>`, { status: 404, headers: { 'content-type': 'text/html; charset=utf-8' } });
+    // a removed or unknown event goes to the events list on the main site (old shared links keep working)
+    if (!e || !e.published) {
+      const host = (() => { try { return new URL(origin).hostname.replace(/^www\./, ''); } catch { return ''; } })();
+      const to = host.endsWith('aqlyonacademy.com') ? 'https://aqlyonacademy.com/#events' : '/#events';
+      return new Response(null, { status: e ? 302 : 301, headers: { location: to, 'cache-control': e ? 'no-store' : 'public, max-age=3600' } });
+    }
     const pe = publicEvent(e, await getRegs(e.id));
     const desc = (e.summary || e.details || '').replace(/\s+/g, ' ').slice(0, 200);
     const img = pe.cover ? origin + pe.cover : origin + '/img/og-default.png';

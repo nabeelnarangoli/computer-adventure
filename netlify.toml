@@ -26,3 +26,42 @@
     X-Frame-Options = "DENY"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "same-origin"
+
+# Guide and course pages (static files; listed in the sitemap by netlify/lib/seo.mjs)
+[[redirects]]
+  from = "/career-counselling-kozhikode"
+  to = "/career-counselling-kozhikode.html"
+  status = 200
+
+[[redirects]]
+  from = "/career-guidance-uae"
+  to = "/career-guidance-uae.html"
+  status = 200
+
+[[redirects]]
+  from = "/stream-selection-after-10th"
+  to = "/stream-selection-after-10th.html"
+  status = 200
+
+[[redirects]]
+  from = "/courses/ai"
+  to = "/courses/ai.html"
+  status = 200
+
+[[redirects]]
+  from = "/courses/ai-digital-marketing"
+  to = "/courses/ai-digital-marketing.html"
+  status = 200
+
+[[redirects]]
+  from = "/courses/computer-skills"
+  to = "/courses/computer-skills.html"
+  status = 200
+
+# Events address (only takes effect once events.aqlyonacademy.com is added to this Netlify site):
+# its home page sends visitors to the events list on the main site.
+[[redirects]]
+  from = "https://events.aqlyonacademy.com/"
+  to = "https://aqlyonacademy.com/#events"
+  status = 301
+  force = true
