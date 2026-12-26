@@ -65,3 +65,19 @@
   to = "https://aqlyonacademy.com/#events"
   status = 301
   force = true
+
+# Blog (static files in public/blog; listed in the sitemap by netlify/lib/seo.mjs)
+[[redirects]]
+  from = "/blog"
+  to = "/blog/index.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/which-stream-after-10th-kerala"
+  to = "/blog/which-stream-after-10th-kerala.html"
+  status = 200
+
+[[redirects]]
+  from = "/blog/career-guidance-kerala-families-uae"
+  to = "/blog/career-guidance-kerala-families-uae.html"
+  status = 200

@@ -16,7 +16,7 @@ const xml = (s) => String(s).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&g
 const hostOf = (origin) => { try { return new URL(origin).hostname.replace(/^www\./, ''); } catch { return ''; } };
 const isLive = (origin) => hostOf(origin) === LIVE_HOST;
 // Guide and course pages (static files in /public), listed in the sitemap after the home page.
-const STATIC_PAGES = ['/career-counselling-kozhikode', '/career-guidance-uae', '/stream-selection-after-10th', '/courses/ai', '/courses/ai-digital-marketing', '/courses/computer-skills'];
+const STATIC_PAGES = ['/career-counselling-kozhikode', '/career-guidance-uae', '/stream-selection-after-10th', '/courses/ai', '/courses/ai-digital-marketing', '/courses/computer-skills', '/blog', '/blog/which-stream-after-10th-kerala', '/blog/career-guidance-kerala-families-uae'];
 
 export const BUSINESS = 'Aqlyon Career Discovery Centre (aqlyonacademy.com): education consultation, career help, education support and career support for students aged 11 to 19 and their parents. '
   + 'Scientific career assessment (interest, aptitude, personality, learning profile, academics), one-to-one career counselling, stream and subject choice, degree and university mapping for India, the UAE and abroad, '
